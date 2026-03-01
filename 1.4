@@ -1,0 +1,218 @@
+//Address.h
+#pragma once
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+// клас, що містить інформацію про поштову адресу організації
+class Address
+{
+private:
+	string country;
+	string city;
+	string street;
+	int building;
+	string postalCode;
+
+public:
+	Address();
+		Address(string c, string ci, string s, int b, string p);
+		string getCountry() const;
+		string getCity() const;
+		string getStreet() const;
+		int getBuilding() const;
+		string getPostalCode() const;
+
+		void setCountry(string value);
+		void setCity(string value);
+		void setStreet(string value);
+		void setBuilding(int value);
+		void setPostalCode(string value);
+
+		void Init(string c, string ci, string s, int b, string p);
+		void Read();
+		void Display() const;
+		string toString() const;
+
+		//деструктор
+		~Address();
+};
+//Address.cpp
+#include "Address.h"
+#include <iostream>
+
+using namespace std;
+
+// конструктор за замовчуванням
+Address::Address()
+{
+    country = "Unknown";
+    city = "Unknown";
+    street = "Unknown";
+    building = 0;
+    postalCode = "00000";
+}
+
+// конструктор ініціалізації
+Address::Address(string c, string ci, string s, int b, string p)
+{
+    Init(c, ci, s, b, p);
+}
+
+// GET
+string Address::getCountry() const { return country; }
+string Address::getCity() const { return city; }
+string Address::getStreet() const { return street; }
+int Address::getBuilding() const { return building; }
+string Address::getPostalCode() const { return postalCode; }
+
+// SET з перевіркою
+void Address::setCountry(string value)
+{
+    if (!value.empty())
+        country = value;
+}
+
+void Address::setCity(string value)
+{
+    if (!value.empty())
+        city = value;
+}
+
+void Address::setStreet(string value)
+{
+    if (!value.empty())
+        street = value;
+}
+
+void Address::setBuilding(int value)
+{
+    if (value > 0)
+        building = value;
+}
+
+void Address::setPostalCode(string value)
+{
+    if (value.length() == 5)
+        postalCode = value;
+}
+
+// Init
+void Address::Init(string c, string ci, string s, int b, string p)
+{
+    setCountry(c);
+    setCity(ci);
+    setStreet(s);
+    setBuilding(b);
+    setPostalCode(p);
+}
+
+// Read
+void Address::Read()
+{
+    string c, ci, s, p;
+    int b;
+
+    cout << "Country: ";
+    getline(cin, c);
+    cout << "City: ";
+    getline(cin, ci);
+    cout << "Street: ";
+    getline(cin, s);
+    cout << "Building number: ";
+    cin >> b;
+    cin.ignore();
+    cout << "Postal code (5 digits): ";
+    getline(cin, p);
+    Init(c, ci, s, b, p);
+}
+
+// Display
+void Address::Display() const
+{
+    cout << toString() << endl;
+}
+
+// toString
+string Address::toString() const
+{
+    return "Country: " + country +
+        ", City: " + city +
+        ", Street: " + street +
+        ", Building: " + to_string(building) +
+        ", Postal Code: " + postalCode;
+}
+
+// деструктор
+Address::~Address()
+{
+    cout << "Object deleted\n";
+}
+//main.cpp
+#include <iostream>
+#include "Address.h"
+
+using namespace std;
+
+int main()
+{
+    // різні способи створення об'єктів
+    Address a1; // конструктор за замовчуванням
+    Address a2("Ukraine", "Lviv", "Shevchenko", 10, "79000");
+
+    // масив об'єктів
+    Address arr[2];
+    int choice;
+    do
+    {
+        cout << "\n===== MENU =====\n";
+        cout << "1. Input address\n";
+        cout << "2. Show address\n";
+        cout << "3. Change city\n";
+        cout << "4. Show toString()\n";
+        cout << "5. Work with array\n";
+        cout << "0. Exit\n";
+        cout << "Choice: ";
+        cin >> choice;
+        cin.ignore();
+
+        switch (choice)
+        {
+        case 1:
+            a1.Read();
+            break;
+
+        case 2:
+            a1.Display();
+            break;
+
+        case 3:
+        {
+            string city;
+            cout << "New city: ";
+            getline(cin, city);
+            a1.setCity(city);
+            break;
+        }
+
+        case 4:
+            cout << a1.toString() << endl;
+            break;
+
+        case 5:
+            cout << "Enter 2 addresses:\n";
+            for (int i = 0; i < 2; i++)
+            {
+                cout << "\nAddress " << i + 1 << endl;
+                arr[i].Read();
+            }
+
+            cout << "\nArray content:\n";
+            for (int i = 0; i < 2; i++)
+                arr[i].Display();
+            break;
+        }
+    } while (choice != 0);
+    return 0;
+}
